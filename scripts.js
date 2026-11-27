@@ -89,6 +89,10 @@ dropdowns.forEach((dropdown) => {
   // ===== IMAGEN FLOTANTE (decorativa) =====
   const floatingImage = document.querySelector(".imagen-flotante");
   if (floatingImage) {
+    floatingImage.src = floatingImage.src.replace(
+      /logoletra\.png$/,
+      "logogbynavidad-removebg-preview.png"
+    );
     setTimeout(() => {
       floatingImage.classList.add("visible");
     }, 500);
@@ -162,54 +166,54 @@ dropdowns.forEach((dropdown) => {
 
 });
 
-// ===== NAVBAR: ESCONDER EN SCROLL HACIA ABAJO, MOSTRAR EN SCROLL HACIA ARRIBA =====
+// ===== NAVBAR: OCULTAR TRAS 10 SEGUNDOS DE INACTIVIDAD =====
 const navbar = document.querySelector(".navbar");
 const navCollapse = document.getElementById("navbarNavDropdown");
-let lastY = window.scrollY;
-let ticking = false;
+if (navbar) {
+  let navbarHideTimeout;
 
-function navbarOnScroll() {
-  const y = window.scrollY;
-  const goingDown = y > lastY;
-  const pastTop = y > 50;
-  const isHomePage = !!document.getElementById('heroCarousel');
-
-  // Si el menú móvil está abierto, no esconder navbar
-  if (navCollapse && navCollapse.classList.contains("show")) {
-    navbar.classList.remove("hide");
-    navbar.classList.remove("navbar-hidden");
-    lastY = y <= 0 ? 0 : y;
-    return;
+  function showNavbar() {
+    navbar.classList.remove("hide", "navbar-hidden");
+    navbar.classList.toggle("scrolled", window.scrollY > 50);
   }
 
-  if (pastTop) {
-    navbar.classList.remove("navbar-hidden");
-    navbar.classList.add("scrolled");
-    
-    if (goingDown) navbar.classList.add("hide");
-    else navbar.classList.remove("hide");
-  } else {
-    // Estamos en la parte superior (Top)
-    if (isHomePage) {
-      navbar.classList.add("navbar-hidden");
-    }
-    navbar.classList.remove("scrolled");
-    navbar.classList.remove("hide");
+  function scheduleNavbarHide() {
+    window.clearTimeout(navbarHideTimeout);
+    if (navCollapse && navCollapse.classList.contains("show")) return;
+
+    navbarHideTimeout = window.setTimeout(() => {
+      if (!navCollapse || !navCollapse.classList.contains("show")) {
+        navbar.classList.add("hide");
+      }
+    }, 10000);
   }
 
-  lastY = y <= 0 ? 0 : y;
-  ticking = false;
+  function revealNavbar() {
+    showNavbar();
+    scheduleNavbarHide();
+  }
+
+  showNavbar();
+  scheduleNavbarHide();
+
+  window.addEventListener("scroll", revealNavbar, { passive: true });
+  navbar.addEventListener("pointerenter", () => {
+    showNavbar();
+    scheduleNavbarHide();
+  });
+  navbar.addEventListener("pointermove", scheduleNavbarHide);
+  navbar.addEventListener("pointerleave", scheduleNavbarHide);
+  navbar.addEventListener("click", revealNavbar);
+  navbar.addEventListener("focusin", () => {
+    window.clearTimeout(navbarHideTimeout);
+    showNavbar();
+  });
+  navbar.addEventListener("focusout", scheduleNavbarHide);
+
+  if (navCollapse) {
+    navCollapse.addEventListener("hidden.bs.collapse", scheduleNavbarHide);
+  }
 }
-
-window.addEventListener("scroll", () => {
-  if (!ticking) {
-    requestAnimationFrame(navbarOnScroll);
-    ticking = true;
-  }
-}, { passive: true });
-
-// Ejecutar al cargar para establecer estado inicial
-navbarOnScroll();
 
 // ===== AJUSTAR PADDING DEL BODY SEGÚN ALTURA DEL NAVBAR =====
 function adjustBodyPadding() {
@@ -258,9 +262,10 @@ window.addEventListener('resize', adjustBodyPadding);
         });
       });
     }
-/*
 // ===== EFECTO DE NIEVE (GLOBAL) =====
 (function() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   var canvas = document.createElement('canvas');
   canvas.style.position = 'fixed';
   canvas.style.top = '0';
@@ -269,9 +274,15 @@ window.addEventListener('resize', adjustBodyPadding);
   canvas.style.height = '100%';
   canvas.style.pointerEvents = 'none';
   canvas.style.zIndex = '9999';
+  canvas.setAttribute('aria-hidden', 'true');
   document.body.appendChild(canvas);
 
   var ctx = canvas.getContext('2d');
+  if (!ctx) {
+    canvas.remove();
+    return;
+  }
+
   var width = window.innerWidth;
   var height = window.innerHeight;
   canvas.width = width;
@@ -307,9 +318,13 @@ window.addEventListener('resize', adjustBodyPadding);
     requestAnimationFrame(animate);
   }
   animate();
-  window.addEventListener('resize', function() { width = window.innerWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; });
+  window.addEventListener('resize', function() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+  });
 })();
-*/
 
 /* ==========================
    LÓGICA DEL SISTEMA DE RESERVAS
