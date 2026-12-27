@@ -90,8 +90,8 @@ dropdowns.forEach((dropdown) => {
   const floatingImage = document.querySelector(".imagen-flotante");
   if (floatingImage) {
     floatingImage.src = floatingImage.src.replace(
-      /logogbynavidad-removebg-preview\.png$/,
-      "logoletra.png"
+      /logoletra\.png$/,
+      "logogbynavidad-removebg-preview.png"
     );
     setTimeout(() => {
       floatingImage.classList.add("visible");
