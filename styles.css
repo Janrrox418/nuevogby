@@ -45,7 +45,8 @@ h1, h2, h3, h4, h5, h6, .navbar-brand, .welcome-title {
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(197, 160, 134, 0.28);
   box-shadow: 0 8px 24px rgba(26, 26, 26, 0.07);
-  padding: 0.25rem clamp(1rem, 3vw, 2.5rem);
+  min-height: 78px;
+  padding: 0.15rem clamp(0.75rem, 2vw, 1.75rem);
   position: fixed;
   top: 0;
   width: 100%;
@@ -67,8 +68,10 @@ h1, h2, h3, h4, h5, h6, .navbar-brand, .welcome-title {
 /* Logo flotante animado dentro de la navbar */
 .navbar-brand img,
 .navbar .imagen-flotante {
-  height: clamp(58px, 5vw, 74px);
+  height: clamp(64px, 5vw, 68px);
   width: auto;
+  object-fit: contain;
+  transform: none;
   /* SUGERENCIA: Se quitó 'infinite' para que la animación solo ocurra una vez.
      Una animación infinita puede ser distractora y consumir recursos. */
   animation: caerExpandir 3s ease-in-out;
@@ -175,10 +178,10 @@ h1, h2, h3, h4, h5, h6, .navbar-brand, .welcome-title {
   color: var(--c-oscuro) !important;
   font-weight: 600;
   letter-spacing: 0.07em;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   text-transform: uppercase; /* Estilo más premium */
   transition: background-color 0.2s ease, color 0.2s ease;
-  padding: 0.7rem 0.85rem !important;
+  padding: 0.55rem 0.65rem !important;
   border-radius: 999px;
 }
 
