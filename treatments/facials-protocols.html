@@ -12,6 +12,31 @@
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <!-- Custom Styles -->
   <link rel="stylesheet" href="../styles.css">
+  <style>
+    .smart-facial-collage {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 180px);
+      gap: 8px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .smart-facial-collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+    }
+    .smart-facial-collage img:first-child {
+      grid-row: 1 / 3;
+    }
+    @media (max-width: 575.98px) {
+      .smart-facial-collage {
+        grid-template-rows: repeat(2, 140px);
+      }
+    }
+  </style>
 </head>
 <body>
   <!-- ===== NAVBAR ===== -->
@@ -178,7 +203,6 @@
                   <img src="../assets/hydrafacial-signature.webp" class="img-fluid rounded mb-3" alt="Signature HydraFacial">
                   <h4>Signature HydraFacial</h4>
                   <p class="fw-bold text-primary">30 min | $159</p>
-                  <p class="fw-bold text-primary">30 min | $159</p>
                   <p><strong>What it is:</strong> A foundational facial that deeply cleanses, exfoliates, and hydrates.</p>
                   <p><strong>Benefits:</strong> Instant glow and hydration, improved skin texture.</p>
                 </div>
@@ -190,7 +214,6 @@
                 <div class="treatment-box text-center" style="max-width: 600px;">
                   <img src="../assets/deluxe-hydrafacial.webp" class="img-fluid rounded mb-3" alt="Deluxe HydraFacial">
                   <h4>Deluxe HydraFacial</h4>
-                  <p class="fw-bold text-primary">60 min | $250</p>
                   <p class="fw-bold text-primary">60 min | $250</p>
                   <p><strong>What it is:</strong> A personalized facial with targeted boosters and LED therapy.</p>
                   <p><strong>Benefits:</strong> Targets fine lines and pigmentation, boosts collagen.</p>
@@ -255,7 +278,6 @@
           <h2 class="text-primary mb-3">Glo2Facial by Geneo</h2>
           <h4 class="text-muted mb-3">Oxygenate. Exfoliate. Nourish.</h4>
           <p class="fw-bold text-primary">60 min | $250</p>
-          <p class="fw-bold text-primary">60 min | $250</p>
           <p>
             Glo2facial is a breakthrough 3-in-1 treatment that unlocks your body's natural superpowers. 
             It oxygenates, exfoliates, and nourishes the skin from within, delivering immediate and long-lasting results.
@@ -287,7 +309,6 @@
       <div class="col-md-6" data-aos="fade-right">
         <h2 class="text-primary mb-3">Astrodome Facial</h2>
         <h4 class="text-muted mb-3">Korean Glass Skin Facial</h4>
-        <p class="fw-bold text-primary">60 min | $200</p>
         <p class="fw-bold text-primary">60 min | $200</p>
         <p>
           Experience Korea's latest innovation for achieving "glass skin" — a complexion that's
@@ -356,7 +377,11 @@
         <a href="../contact.html" class="btn btn-primary mt-3">Book GBY Smart Facial</a>
       </div>
       <div class="col-md-6 text-center" data-aos="fade-left">
-        <img src="../assets/oxyfacial.jpg" onerror="this.src='../assets/skintone.webp'" alt="GBY Smart Facial" class="img-fluid rounded shadow">
+        <div class="smart-facial-collage" aria-label="GBY Smart Facial: HydraFacial, Glo2Facial and Oxygeneo">
+          <img src="../assets/HydraFacialFondo.jpg" alt="HydraFacial technology">
+          <img src="../assets/Glo2facial.png" alt="Glo2Facial technology">
+          <img src="../assets/oxygeneohydrafacial.png" alt="Oxygeneo facial technology">
+        </div>
       </div>
     </div>
 
